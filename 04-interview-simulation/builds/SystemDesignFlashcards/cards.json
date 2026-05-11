@@ -1,0 +1,82 @@
+[
+  {
+    "question": "What is consistent hashing and why is it used?",
+    "answer": "Consistent hashing maps keys and nodes to a ring (0 to 2^32). Each key routes to the nearest node clockwise. Adding/removing a node only moves ~1/N keys. Used in Cassandra, Memcached, and DynamoDB to minimize key movement during rebalancing."
+  },
+  {
+    "question": "What does CAP theorem state?",
+    "answer": "A distributed system can guarantee at most 2 of 3: Consistency (all nodes see same data), Availability (every request gets a response), Partition Tolerance (system works despite network splits). Since partitions always occur, you choose CP or AP."
+  },
+  {
+    "question": "What is the difference between a B-tree and LSM-tree index?",
+    "answer": "B-tree: in-place updates, fast reads, slower writes, good for OLTP. Used by PostgreSQL/MySQL. LSM-tree: append-only writes to memtable + SSTables, much faster writes, slower reads (bloom filters help), compaction needed. Used by Cassandra, RocksDB, LevelDB."
+  },
+  {
+    "question": "Explain TF-IDF and how it ranks search results.",
+    "answer": "TF (Term Frequency) = how often term appears in doc / doc length. IDF (Inverse Document Frequency) = log(N / df) where N=total docs, df=docs containing term. TF-IDF = TF * IDF. Rare terms across corpus get high IDF weight. Elasticsearch now uses BM25 (caps TF saturation)."
+  },
+  {
+    "question": "What is the token bucket algorithm for rate limiting?",
+    "answer": "A bucket holds tokens up to capacity. Tokens are added at a fixed rate (e.g., 100/sec). Each request consumes 1 token. If bucket is empty, request is rejected or queued. Allows bursting up to bucket size. Redis INCR + TTL can implement it. Alternative: sliding window log (more accurate, more memory)."
+  },
+  {
+    "question": "What is the circuit breaker pattern?",
+    "answer": "Prevents cascading failures. States: Closed (normal, pass requests), Open (failure threshold exceeded, fail fast), Half-Open (probe a few requests to test recovery). Hystrix (Java) and Polly (.NET) implement it. Key params: failure threshold (e.g., 50%), wait duration in open state."
+  },
+  {
+    "question": "What is CQRS and when should you use it?",
+    "answer": "Command Query Responsibility Segregation: separate write model (commands) from read model (queries). Write model enforces business rules; read model is denormalized for fast queries. Use when read and write scaling requirements differ, or when read models need to be highly optimized (e.g., news feed)."
+  },
+  {
+    "question": "How does Kafka guarantee message ordering and durability?",
+    "answer": "Ordering: within a partition only (not across partitions). Use partition key to route related messages to same partition. Durability: replication factor (default 3). Producer acks: 0=fire-and-forget, 1=leader ack, all=all ISR acks. Consumers track offsets in __consumer_offsets topic."
+  },
+  {
+    "question": "What is the difference between optimistic and pessimistic locking?",
+    "answer": "Pessimistic: lock the row before reading (SELECT FOR UPDATE). Prevents all conflicts but reduces concurrency. Optimistic: no lock; read version/timestamp, update only if unchanged (WHERE version=N). Good for low-contention. Fails with contention (retry storms). ORM: optimistic uses rowversion column."
+  },
+  {
+    "question": "What is eventual consistency and when is it acceptable?",
+    "answer": "Eventual consistency: replicas may diverge temporarily but will converge. Acceptable for: social media likes/follower counts, DNS, shopping carts, analytics dashboards. NOT acceptable for: financial transactions, inventory 'last unit', authentication tokens. Use quorum reads (R+W>N) to strengthen guarantees."
+  },
+  {
+    "question": "How would you design a rate limiter for a distributed system?",
+    "answer": "Use Redis with sliding window counter or token bucket. Key = user_id:window. Lua script for atomic INCR+check. For multi-region: use local rate limiter + sync via shared Redis (accept slight inaccuracy) or use centralized service. Edge cases: clock skew, Redis failover (fail open or closed?)."
+  },
+  {
+    "question": "What is a Bloom filter and where is it used?",
+    "answer": "Space-efficient probabilistic data structure for set membership. False positives possible, false negatives impossible. k hash functions + bit array. Use cases: Cassandra skips SSTable reads (expensive disk I/O) if bloom filter says key absent; CDNs to avoid caching single-hit objects; Chrome safe browsing."
+  },
+  {
+    "question": "How does a CDN work and what are cache invalidation strategies?",
+    "answer": "CDN caches content at edge nodes near users. DNS routes users to nearest PoP. Cache-Control headers set TTL. Invalidation: TTL expiry (simple, eventual), API-triggered purge (CloudFront invalidations), cache-busting URLs (versioned filenames). Stale-while-revalidate: serve stale, refresh in background."
+  },
+  {
+    "question": "What is the saga pattern for distributed transactions?",
+    "answer": "Sagas manage distributed transactions without 2PC. Sequence of local transactions, each publishing an event. On failure: compensating transactions undo completed steps. Two styles: Choreography (event-driven, decentralized) and Orchestration (saga orchestrator controls flow). Better availability than 2PC but complex rollback logic."
+  },
+  {
+    "question": "How does database sharding work? What are the trade-offs?",
+    "answer": "Horizontal partitioning: each shard holds a subset of rows. Strategies: range (easy hot spots), hash (even distribution, no range queries), directory (flexible, lookup overhead). Trade-offs: no cross-shard joins/transactions, resharding is painful (consistent hashing helps), application complexity. Alternative: use managed DB (Vitess, CockroachDB)."
+  },
+  {
+    "question": "What is a write-ahead log (WAL) and why is it critical?",
+    "answer": "WAL records every change to a log before applying to the data file. On crash, replay the log to recover committed transactions. PostgreSQL WAL enables PITR and streaming replication. Kafka log IS a distributed WAL. Trade-off: write amplification (write to log + data file). Enables: durability, replication, CDC."
+  },
+  {
+    "question": "Explain the RANCS framework for system design interviews.",
+    "answer": "R: Requirements (3-5min) — clarify functional/non-functional, define scope. A: API Design (2-3min) — sketch endpoints, request/response. N: Napkin Math (3-5min) — QPS, storage, bandwidth. C: Core Design (10-15min) — HLD, data model, read/write paths. S: Scale & Harden (5-8min) — bottlenecks, SPOFs, failure scenarios, trade-offs."
+  },
+  {
+    "question": "How does Redis implement sorted sets and what are they used for?",
+    "answer": "Redis sorted sets use a skip list (O(log N) insert/delete/range) + hash table (O(1) score lookup). ZADD adds members with scores; ZRANGE/ZRANGEBYSCORE for rank queries. Use cases: leaderboards, rate limiting (sliding window), delayed job queues (score=execute_at timestamp), autocomplete (lexicographic sort)."
+  },
+  {
+    "question": "What is leader election in distributed systems?",
+    "answer": "Ensures one node acts as primary to avoid split-brain. Algorithms: Raft (etcd uses it), Paxos (complex), Bully (highest-ID node wins). ZooKeeper: ephemeral nodes + watches for leader election. Redis Redlock: quorum-based, controversial (Kleppmann's critique). In K8s: leader-election via lease objects in etcd."
+  },
+  {
+    "question": "What are the key differences between SQL and NoSQL databases?",
+    "answer": "SQL: ACID, joins, fixed schema, vertical scaling, strong consistency. Best for: relational data, transactions, reporting. NoSQL types: Document (MongoDB — flexible schema), KV (Redis, DynamoDB — fast lookup), Wide-column (Cassandra — time-series, high write), Graph (Neo4j — relationships), Search (Elasticsearch). Choose based on access pattern, not familiarity."
+  }
+]

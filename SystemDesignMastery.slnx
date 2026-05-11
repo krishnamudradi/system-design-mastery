@@ -1,0 +1,34 @@
+<Solution>
+  <Folder Name="/01-foundations/" />
+  <Folder Name="/01-foundations/builds/">
+    <Project Path="01-foundations/builds/BloomFilter/BloomFilter.csproj" />
+    <Project Path="01-foundations/builds/ConsistentHashing/ConsistentHashing.csproj" />
+    <Project Path="01-foundations/builds/LRUCache/LRUCache.csproj" />
+    <Project Path="01-foundations/builds/RateLimiter/RateLimiter.csproj" />
+  </Folder>
+  <Folder Name="/02-building-blocks/" />
+  <Folder Name="/02-building-blocks/builds/">
+    <Project Path="02-building-blocks/builds/CircuitBreaker/CircuitBreaker.csproj" />
+    <Project Path="02-building-blocks/builds/DistributedCache/DistributedCache.csproj" />
+    <Project Path="02-building-blocks/builds/EventBus/EventBus.csproj" />
+    <Project Path="02-building-blocks/builds/SagaOrchestrator/SagaOrchestrator.csproj" />
+  </Folder>
+  <Folder Name="/03-design-heavy/" />
+  <Folder Name="/03-design-heavy/builds/">
+    <Project Path="03-design-heavy/builds/DelayedJobQueue/DelayedJobQueue.csproj" />
+    <Project Path="03-design-heavy/builds/SearchIndexer/SearchIndexer.csproj" />
+    <Project Path="03-design-heavy/builds/TimeSeriesStore/TimeSeriesStore.csproj" />
+    <Project Path="03-design-heavy/builds/UrlShortener/UrlShortener.csproj" />
+    <Project Path="03-design-heavy/builds/WebSocketChatServer/WebSocketChatServer.csproj" />
+  </Folder>
+  <Folder Name="/03-design-heavy/builds/ConsistentHashLoadBalancer/">
+    <Project Path="03-design-heavy/builds/ConsistentHashLoadBalancer/LoadBalancer.csproj" />
+  </Folder>
+  <Folder Name="/04-interview-simulation/" />
+  <Folder Name="/04-interview-simulation/builds/">
+    <Project Path="04-interview-simulation/builds/EstimationCalculator/EstimationCalculator.csproj" />
+    <Project Path="04-interview-simulation/builds/MiniNotificationService/MiniNotificationService.csproj" />
+    <Project Path="04-interview-simulation/builds/MockInterviewTimer/MockInterviewTimer.csproj" />
+    <Project Path="04-interview-simulation/builds/SystemDesignFlashcards/SystemDesignFlashcards.csproj" />
+  </Folder>
+</Solution>
